@@ -125,7 +125,7 @@ class FallTemplateBot2026(ForecastBot):
         1  # Set this to whatever works for your search-provider/ai-model rate limits
     )
     _concurrency_limiter = asyncio.Semaphore(_max_concurrent_questions)
-    _structure_output_validation_samples = 2
+    _structure_output_validation_samples = 1
 
     ##################################### RESEARCH #####################################
 
@@ -713,7 +713,7 @@ if __name__ == "__main__":
     # because the Metaculus LLM proxy is gone and Fall free credits are closed.)
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=1,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
@@ -724,7 +724,7 @@ if __name__ == "__main__":
                 model="gemini/gemini-3.5-flash-lite",
                 temperature=0.3,
                 timeout=80,
-                allowed_tries=2,
+                allowed_tries=5,
             ),
             "summarizer": "gemini/gemini-3.5-flash-lite",
             "researcher": "gemini/gemini-3.5-flash-lite",
